@@ -1,172 +1,112 @@
+# RecipeHub — Healthy Recipe Sharing Platform
 
-# **RecipeHub**
+RecipeHub is a Java EE-based web application for discovering, sharing, and managing healthy recipes. It provides a user-facing recipe platform and an administrative dashboard for managing content and users.
 
-**A Java EE-based Recipe Sharing & Management Platform**
-A full-stack web application built with JSF, EJB, and MySQL that allows users to upload recipes, manage categories, interact through comments, and browse a rich recipe collection.
+**Academic project:** M.Sc. ICT – Semester 1, J.P. Dawer Department of ICT, VNSGU, Surat.
 
----
+[View Repository](https://github.com/prakashkhant/RecipeHub) · [Project Documentation](project_documation_sem1.docx)
 
-## 🚀 **Features**
+## Application Preview
 
-* **User Authentication**: Login & user session management
-* **Recipe Management**: Add, edit, delete, and view recipes
-* **Image Upload System**: Upload and store recipe images
-* **Comments Module**: Users can comment on recipes
-* **Admin Dashboard**: Manage users, categories, and content
-* **Pagination for Activity Logs**
-* **MVC Architecture (JSF + CDI + EJB)**
-* **MySQL Database Integration** with entities & JPA
-* **Clean Folder Structure** for maintainability
+![RecipeHub home page](home.png)
 
----
+## Key Features
 
-## 🧩 **Tech Stack**
+### User Features
 
-* **Java EE / Jakarta EE**
-* **JSF (Jakarta Faces)**
-* **EJB (Enterprise Java Beans)**
-* **JPA / Hibernate**
-* **MySQL**
-* **PrimeFaces (if used)**
-* **Payara / GlassFish / TomEE**
-* **NetBeans IDE**
+- User registration, login, logout, and session management.
+- Browse recipes by category.
+- Create, view, update, and delete recipes.
+- Upload recipe images.
+- View and add comments on recipes.
 
----
+### Administrative Features
 
-## 📁 **Project Structure**
+- Manage users and recipe categories.
+- Manage recipe content through the admin dashboard.
+- Review application activity logs, including pagination.
+
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Application platform | Java EE / Jakarta EE |
+| Presentation | JSF, HTML, CSS |
+| Business logic | EJB, CDI |
+| Persistence | JPA |
+| Database | MySQL |
+| Build tool | Maven |
+| Application server | Payara |
+| Development environment | NetBeans IDE |
+
+## Architecture
+
+RecipeHub follows a layered MVC-oriented architecture:
+
+```text
+JSF Pages
+    ↓
+CDI / Managed Beans
+    ↓
+EJB Business Services
+    ↓
+JPA Entities
+    ↓
+MySQL Database
+```
+
+This design separates the user interface, application workflow, business logic, and database persistence.
+
+## Repository Structure
 
 ```text
 RecipeHub/
-├── src/
-│   ├── java/
-│   │   ├── cdi/              # Managed beans (JSF controllers)
-│   │   ├── ejb/              # EJB session beans
-│   │   ├── Entity/           # JPA Entities (Recipes, Users, Comments, etc.)
-│   │   └── util/             # Helpers, file upload logic
-│   └── webapp/
-│       ├── pages/            # JSF pages (xhtml)
-│       ├── resources/        # CSS, Images, JS
-│       └── WEB-INF/          # faces-config, web.xml
-├── sql/                      # DB schema (if provided)
+├── HealthyRecipes/                 # Application source
+├── Pages Design/                   # Interface design assets
+├── pom.xml                         # Maven project configuration
+├── nb-configuration.xml             # NetBeans project configuration
+├── recipehub.sql                   # Database export
+├── recipehub_dump.sql              # Additional database export
+├── project_documation_sem1.docx     # Academic documentation
+├── home.png                        # Home page screenshot
 └── README.md
 ```
 
----
+## Getting Started
 
-## ⚙️ **Prerequisites**
+### Prerequisites
 
-* JDK 17+ (or depending on your Payara version)
-* MySQL running locally
-* Payara / GlassFish / Tomcat with JSF support
-* MySQL Connector/J added to the server
-* NetBeans for deployment
+- JDK compatible with the project's Maven and Payara configuration
+- Maven
+- NetBeans IDE
+- Payara Server configured in NetBeans
+- MySQL Server and a compatible MySQL Connector/J driver
 
----
+### Setup
 
-## 📦 **Setup Instructions**
+1. Clone the repository:
 
-### **1. Clone the repository**
+   ```bash
+   git clone https://github.com/prakashkhant/RecipeHub.git
+   cd RecipeHub
+   ```
 
-```sh
-git clone https://github.com/prakashkhant/RecipeHub.git
-cd RecipeHub
-```
+2. Create a MySQL database named `recipehub`.
+3. Review the provided database exports and import the appropriate SQL file, rather than importing both exports into the same database.
+4. Open the Maven application in NetBeans and configure the JPA persistence unit or JDBC data source with your local MySQL settings.
+5. Configure the recipe image upload directory if your local environment requires it.
+6. Restore Maven dependencies, clean and build the project, and deploy it to Payara using NetBeans.
+7. Open the application using the context URL displayed by Payara. The original project uses the `HealthyRecipes` application context.
 
-### **2. Create MySQL Database**
+Keep database credentials and real user information out of public commits.
 
-Create a database:
+## Academic Background
 
-```sql
-CREATE DATABASE recipehub;
-```
+RecipeHub was developed to gain practical experience in enterprise Java web development, layered application architecture, relational database integration, authentication, and content management.
 
-Import tables manually or from your generated JPA schema.
+## Developer
 
-### **3. Update Persistence Configuration**
+**Prakashkumar Khant**  
+M.Sc. ICT Student, VNSGU, Surat
 
-Open:
-
-```
-src/META-INF/healthyPU.xml
-```
-
-Update your DB credentials:
-
-```xml
-<property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/recipehub"/>
-<property name="jakarta.persistence.jdbc.user" value="root"/>
-<property name="jakarta.persistence.jdbc.password" value="your_password"/>
-```
-
-### **4. Configure File Upload Path**
-
-Update your file upload directory in your bean:
-
-```java
-String uploadPath = "C:/path/to/uploads/";
-```
-
-Make sure the folder exists.
-
-### **5. Deploy on Payara Server**
-
-* Open NetBeans
-* Add Payara Server
-* Clean & Build the project
-* Run → Payara deploys it automatically
-
-Access via:
-
-```
-http://localhost:8080/HealthyRecipes
-```
-
----
-
-## 🧪 **Testing & Debugging Tips**
-
-* Enable server logs in Payara Admin Console
-* Ensure `MultipartConfig` is applied for file upload
-* Check database connectivity using the JDBC connection pool
-* If pagination or AJAX doesn’t update, check JSF component IDs
-
----
-
-## 📈 **Usage**
-
-* Login as a user or admin
-* Add new recipes with images
-* Comment on recipes
-* View recipes with categories
-* Admins can manage users & recipes
-* Activity logs update and paginate correctly
-
----
-
-## 🤝 **Contributing**
-
-1. Fork the repo
-2. Create a feature branch (`git checkout -b recipe-feature`)
-3. Commit with meaningful messages
-4. Push your branch and submit a pull request
-
-Suggestions and improvements are always welcome!
-
----
-
-## 📄 **License**
-
-This project is distributed under the **MIT License**.
-You may modify and use the code with attribution.
-
----
-
-## 📞 **Contact**
-
-**Developed & Maintained by:**
-**Prakash Khant**
-GitHub: [https://github.com/prakashkhant](https://github.com/prakashkhant)
-Email: prakashkhant1923@gmail.com
-If you'd like help deploying, improving UI, or fixing JSF/EJB issues, feel free to open an issue or message.
-
-
+[GitHub](https://github.com/prakashkhant) · [LinkedIn](https://www.linkedin.com/in/prakashkumar-khant-b6012a2a0)
